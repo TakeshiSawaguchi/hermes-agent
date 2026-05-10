@@ -407,6 +407,8 @@ _PROVIDER_MODELS: dict[str, list[str]] = {
     # Users with classic DashScope keys should override DASHSCOPE_BASE_URL
     # to https://dashscope-intl.aliyuncs.com/compatible-mode/v1 (OpenAI-compat)
     # or https://dashscope-intl.aliyuncs.com/apps/anthropic (Anthropic-compat).
+    # Hermes also exposes the dedicated sub-provider id "alibaba-coding-plan".
+    # Keep both ids in sync so /model and `hermes model` show the same catalog.
     "alibaba": [
         "qwen3.6-plus",
         "kimi-k2.5",
@@ -422,10 +424,11 @@ _PROVIDER_MODELS: dict[str, list[str]] = {
     # separate provider ID with its own base_url_env_var.
     "alibaba-coding-plan": [
         "qwen3.6-plus",
+        "kimi-k2.5",
         "qwen3.5-plus",
         "qwen3-coder-plus",
         "qwen3-coder-next",
-        "kimi-k2.5",
+        # Third-party models available on coding-intl
         "glm-5",
         "glm-4.7",
         "MiniMax-M2.5",
